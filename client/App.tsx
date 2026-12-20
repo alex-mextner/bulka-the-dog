@@ -1,3 +1,4 @@
+import CanvasPreview from './__canvas_preview__'; // @hyperide-managed
 import "./global.css";
 
 import React from "react";
@@ -143,6 +144,8 @@ const App = () => {
               <Routes>
                 <Route path="/" element={<Index />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+
+                <Route path="/test-preview" element={<CanvasPreview />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </Router>

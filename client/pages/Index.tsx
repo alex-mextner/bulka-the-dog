@@ -510,7 +510,6 @@ export default function Index() {
       }}
     >
       <Header />
-
       <main id="main">
         {/* Hero Section */}
         <section
@@ -544,13 +543,13 @@ export default function Index() {
               </div>
 
               <div className="order-2 md:order-1 space-y-5">
-                <p className="text-lg leading-relaxed text-foreground/80">
-                  {t("hero.intro")}
-                </p>
-                <p className="text-lg leading-relaxed text-foreground/80">
-                  {richText(t("hero.story"))}
-                </p>
-                <p className="text-lg leading-relaxed text-foreground/80">
+                
+                  <p className="text-lg leading-relaxed text-foreground/80">
+                {t("hero.intro")}
+              </p><p className="text-lg leading-relaxed text-foreground/80">
+            {richText(t("hero.story"))}
+          </p>
+                      <p className="text-lg leading-relaxed text-foreground/80">
                   {richText(t("hero.current"))}
                 </p>
                 <p className="text-xl font-semibold text-primary italic">
@@ -1275,7 +1274,6 @@ export default function Index() {
           />
         </section>
       </main>
-
       {/* Footer */}
       <footer
         className="bg-primary/10 border-t border-border py-12 px-4 mt-0"
