@@ -23,6 +23,7 @@ import {
   Worm,
   Ban,
   ChevronDown,
+  PawPrint,
 } from "lucide-react";
 
 // Tiny markdown helper: turns `**bold**` segments inside a translation
@@ -531,7 +532,7 @@ export default function Index() {
                   the right column. The button is absolutely positioned so
                   the image's natural aspect doesn't drag the grid row taller
                   than the text column — height is purely text-driven. */}
-              <div className="order-1 md:order-2 mx-auto md:mx-0 w-full max-w-[280px] md:max-w-none aspect-[4/5] md:aspect-auto md:h-full md:relative">
+              <div className="relative order-1 md:order-2 mx-auto md:mx-0 w-full max-w-[280px] md:max-w-none aspect-[4/5] md:aspect-auto md:h-full">
                 <GalleryImage
                   src={images.ps_portrait}
                   thumbSrc={images.ps_portrait_thumb}
@@ -541,6 +542,17 @@ export default function Index() {
                   imgClassName="rounded-2xl object-cover h-full w-full brightness-105 contrast-[1.03] saturate-[1.05]"
                   loading="eager"
                 />
+                {/* "Adopted" stamp. pointer-events-none lets taps and pinches
+                    reach the photo underneath. */}
+                <div className="pointer-events-none absolute -bottom-5 -right-3 z-10 h-36 w-36 -rotate-12 rounded-full bg-primary p-1.5 text-primary-foreground shadow-xl ring-4 ring-background">
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-1 rounded-full border-2 border-dashed border-primary-foreground/80 px-1 text-center">
+                    <PawPrint size={24} aria-hidden="true" />
+                    <span className="text-base font-extrabold uppercase leading-tight">
+                      {t("hero.adopted_stamp")}
+                    </span>
+                    <Heart size={14} className="fill-current" aria-hidden="true" />
+                  </div>
+                </div>
               </div>
 
               <div className="order-2 md:order-1 space-y-5">

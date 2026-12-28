@@ -117,6 +117,7 @@ export const translations: Translations = {
       story: `Меня нашла девочка **Лена** из России, когда я попрошайничала в ресторане Александр Ски Стажа в Бановом брдо. Я чувствовала себя очень плохо из-за того, что на мне сидело больше **70 клещей**, поэтому Лена решила забрать меня и помочь мне.`,
       current: `Сейчас Лена меня починила, отмыла, научила **всяким премудростям** и ищет мне своих людей. Лена плакала, когда делала этот сайт, потому что хочет меня оставить, но вынуждена каждый год уезжать из Белграда на всю зиму из-за проблем с воздухом. А ей хочется, чтобы **у меня каждый день были свои люди рядом ❤️**`,
       question: "Почитайте про меня. Вдруг вы и есть мои люди?",
+      adopted_stamp: "Меня забрали!",
     },
     media: {
       hero_alt: "Я смотрю на своё отражение в зеркале лифта",
@@ -374,6 +375,7 @@ export const translations: Translations = {
       story: `Našla me je devojka **Lena** iz Rusije, kada sam prosila u restoranu Aleksandar Ski Staza na Banovom brdu. Osećala sam se jako loše jer je na meni bilo više od **70 krpelja**, pa je Lena odlučila da me uzme i pomogne mi.`,
       current: `Sada me je Lena izlečila, naučila **svakojakim mudrostima** i traži mi moje ljude. Lena je plakala dok je pravila ovaj sajt, jer želi da me zadrži, ali mora svake godine da napušta Beograd na celu zimu zbog problema sa vazduhom. A želi da **uz mene svaki dan budu moji ljudi ❤️**`,
       question: "Pročitajte o meni. Možda ste baš vi moji ljudi?",
+      adopted_stamp: "Udomljena sam!",
     },
     appearance: {
       title: "Izgled",
@@ -631,6 +633,7 @@ export const translations: Translations = {
       story: `I was found by a girl named **Lena** from Russia, when I was begging at the Aleksandar Ski Staza restaurant in Banovo Brdo. I was feeling really terrible because I had more than **70 ticks** on me, so Lena decided to take me in and help me.`,
       current: `Now Lena has patched me up, taught me **all sorts of wisdom**, and is looking for my people. Lena cried while making this website, because she wants to keep me, but has to leave Belgrade every year for the entire winter due to air quality problems. And she wants **my people to be there with me every day ❤️**`,
       question: "Read about me. Maybe you're my people?",
+      adopted_stamp: "I'm adopted!",
     },
     appearance: {
       title: "Appearance",
