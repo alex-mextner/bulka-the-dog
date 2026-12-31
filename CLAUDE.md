@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 pnpm dev           # Dev-сервер на http://localhost:8080
+DEV_HOST=:: pnpm dev  # то же, но доступен с телефона по Tailscale (по умолчанию только localhost)
 pnpm build:client  # SSG-сборка (vite-react-ssg), вывод в dist/spa/
 pnpm typecheck     # tsc без emit
 pnpm test          # Vitest unit-тесты
