@@ -12,6 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 pnpm dev           # Dev-сервер на http://localhost:8080
+DEV_HOST="$(tailscale ip -4)" pnpm dev  # то же, но доступен с телефона по Tailscale (по умолчанию только localhost)
 pnpm build:client  # SSG-сборка (vite-react-ssg), вывод в dist/spa/
 pnpm typecheck     # tsc без emit
 pnpm test          # Vitest unit-тесты
@@ -20,11 +21,13 @@ pnpm test:e2e:prod # Playwright против https://www.bulka.rs
 ```
 
 Запустить один e2e-тест:
+
 ```bash
 timeout 90 npx playwright test tests/e2e/gallery-lightbox-fixes.spec.ts --reporter=line
 ```
 
 **Таймауты обязательны.** Playwright-команды без `timeout N` висят вечно при зависшем dev-сервере:
+
 ```bash
 # Правильно
 timeout 90 npx playwright test <file> --reporter=line
@@ -36,6 +39,7 @@ Vercel читает `vercel.json`: `buildCommand: pnpm build:client`, `outputDir
 ## Architecture
 
 **Главные файлы:**
+
 - `client/lib/translations.ts` — весь текст сайта (3 языка, ~48 KB). Менять только здесь, не hardcode в JSX.
 - `client/pages/Index.tsx` — единственная страница, все секции собраны здесь.
 - `client/App.tsx` — корень: провайдеры (Query, Language, Gallery), Router, GalleryLightbox.
@@ -43,12 +47,14 @@ Vercel читает `vercel.json`: `buildCommand: pnpm build:client`, `outputDir
 **Ключевые компоненты:**
 
 `Gallery.tsx` — самый сложный файл (~37 KB). Содержит:
+
 - `GalleryProvider` — React Context с реестром фото, состоянием открытия лайтбокса, и несколькими `MutableRefObject` для imperative pinch-to-open координации
 - `GalleryImage` — thumbnail-кнопка с нативным (non-passive) `touchstart` обработчиком для pinch-to-open
 - `GalleryLightbox` — yarl `<Lightbox>` с Zoom/Captions/Counter плагинами; содержит rAF-цикл seed-zoom и `theme-color` meta swap
 - `PinchTransitionOverlay` — fixed-position клон фото во время pinch-жеста (imperative API через `useImperativeHandle`)
 
 Три ref-а координируют жест между компонентами:
+
 - `pendingZoomRef` — масштаб который накопил pinch
 - `pendingPanRef` — фокальная точка (смещение от центра экрана) для `changeZoom`
 - `pinchActiveRef` — флаг "жест ещё в процессе" (600ms grace после отпускания)
@@ -64,6 +70,7 @@ Vercel читает `vercel.json`: `buildCommand: pnpm build:client`, `outputDir
 Все e2e тесты — mobile-only (Chromium с iPhone 13 UA, viewport 390×844). Playwright автостартует dev-сервер. Тесты используют `window.__bulkaTest` — hook, который GalleryProvider пишет в `window` и который позволяет управлять `pendingZoomRef/pendingPanRef/pinchActiveRef` без реального multi-touch.
 
 **iOS-специфика:**
+
 - `viewport-fit=cover` в `index.html` — разблокирует `env(safe-area-inset-*)` на notch/Dynamic Island
 - `--safe-area-top/bottom` CSS vars в `:root` — используются в Header и footer
 - `gesturestart`/`gesturechange` preventDefault в `App.tsx` — блокирует page-zoom при pinch (надёжнее чем `maximum-scale=1.0`)
@@ -86,7 +93,7 @@ Vercel читает `vercel.json`: `buildCommand: pnpm build:client`, `outputDir
 
 **Жёсткое правило: КАЖДАЯ user-visible строка на сайте — от первого лица Булки. Без исключений.**
 
-Это включает: все вопросы/ответы FAQ, лейблы кнопок, alt-тексты картинок, empty states, тосты, тултипы, заголовки секций, баннеры, метатеги (title, description, og:*).
+Это включает: все вопросы/ответы FAQ, лейблы кнопок, alt-тексты картинок, empty states, тосты, тултипы, заголовки секций, баннеры, метатеги (title, description, og:\*).
 
 Третье лицо о себе, пассив ("депозит будет возвращён"), нейтральные ad-copy формулировки — поломка.
 

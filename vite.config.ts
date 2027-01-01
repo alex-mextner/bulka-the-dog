@@ -10,18 +10,16 @@ export default defineConfig(() => ({
   // Vercel serves us at the root of the (sub)domain — no base prefix needed.
   base: "/",
   server: {
-    host: "::",
+    // Localhost only: a dev server open to the network can be made to run code
+    // (CVE-2026-140097). For the phone over Tailscale opt in with the Tailscale
+    // address only: DEV_HOST="$(tailscale ip -4)" pnpm dev
+    host: process.env.DEV_HOST || "localhost",
     // Honour PORT env var (preview/CI tools pass it). Falls back to 8080 locally.
     port: Number(process.env.PORT) || 8080,
     // Allow access via Tailscale tailnet domains and any localhost / .local
     // hostname so the dev server is reachable from the phone on the same VPN.
     // Leading-dot entries are subdomain wildcards in Vite.
-    allowedHosts: [
-      "localhost",
-      ".local",
-      ".ts.net",
-      ".tailscale.net",
-    ],
+    allowedHosts: ["localhost", ".local", ".ts.net", ".tailscale.net"],
     fs: {
       allow: ["./client", "./shared", "./node_modules", "index.html"],
       deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "server/**"],
